@@ -56,15 +56,19 @@ if not np.allclose(aMatrix, aMatrix.T):
 # Розв'язок методом квадратного кореня
 x, detA = squareRootMethod(aMatrix, bVector)
 
-# Обчислюємо норму та число обумовленості (∞-норма)
+# Обчислюємо ∞-норму матриці та число обумовленості 
 normA = np.linalg.norm(aMatrix, np.inf)
-condA = np.linalg.cond(aMatrix, p=np.inf)
+invA = np.linalg.inv(aMatrix)
+norm_invA = np.linalg.norm(invA, np.inf)
+condA = normA * norm_invA
 
 print("-----------Square Root Method-----------")
 print("Roots:", x.astype(np.float32))
 print("det(A) =", detA)
-print("Matrix ∞-norm =", normA)
-print("Condition number (∞-norm) =", condA)
+print("∞-норма матриці A: ", normA)
+print("∞-норма оберненої матриці A^-1: ", norm_invA)
+print("Число обумовленості (∞-норма): ", condA)
+
 
 # Перевірка нев'язки
 residual = bVector - aMatrix @ x
